@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.vs
+.vscode
+.env
+**/bin
+**/obj
+Dockerfile
+.dockerignore
+README.md

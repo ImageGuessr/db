@@ -27,3 +27,17 @@ If you would like to use the command-line utility SqlPackage.exe for deploying t
 ```bash
 dotnet tool install -g microsoft.sqlpackage
 ```
+
+## Docker image
+
+Every push to `main` builds an image containing the `dacpac` and pushes it to `ghcr.io/imageguessr/db` (tags: `latest` and `sha-<commit>`).
+
+On start the container publishes the `dacpac` to the database from `DB_CONNECTION_STRING`, then exits (non-zero on failure). The database is created if it does not exist.
+
+```bash
+docker run --rm \
+  -e DB_CONNECTION_STRING="Server=host,1433;Database=ImageGuessr;User Id=sa;Password=...;TrustServerCertificate=True" \
+  ghcr.io/imageguessr/db:latest
+```
+
+Extra arguments are passed to SqlPackage, e.g. `/p:DropObjectsNotInSource=True`.
